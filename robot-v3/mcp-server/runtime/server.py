@@ -494,7 +494,7 @@ def perceive():
         img_bytes = buffer.tobytes()
 
         # Configure Gemini
-        genai.configure(api_key="AIzaSyDurNMyskOMoDKZPiqC3ce4yCTHAt3vNiw")
+        genai.configure(api_key=os.getenv('GEMINI_API_KEY', 'your_gemini_api_key_here'))
         model = genai.GenerativeModel('gemini-2.0-flash')
 
         # Build prompt for MCP-compatible format
@@ -671,7 +671,7 @@ def locate():
         img_bytes = buffer.tobytes()
 
         # Configure Gemini
-        genai.configure(api_key="AIzaSyDurNMyskOMoDKZPiqC3ce4yCTHAt3vNiw")
+        genai.configure(api_key=os.getenv('GEMINI_API_KEY', 'your_gemini_api_key_here'))
         model = genai.GenerativeModel('gemini-2.0-flash')
 
         prompt = f"""You are a robot vision system. Find this target in the image: "{target}"
@@ -1540,7 +1540,7 @@ def locate_target(target: str) -> dict:
     _, buffer = cv2.imencode('.jpg', frame_bgr)
     img_bytes = buffer.tobytes()
 
-    genai.configure(api_key="AIzaSyDurNMyskOMoDKZPiqC3ce4yCTHAt3vNiw")
+    genai.configure(api_key=os.getenv('GEMINI_API_KEY', 'your_gemini_api_key_here'))
     model = genai.GenerativeModel('gemini-2.0-flash')
 
     prompt = f"""Find this target in the image: "{target}"
