@@ -1,0 +1,17 @@
+[Unit]
+Description=Autonomous Robot Brain
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/<user>/robot-autonomous
+Environment="PATH=/home/<user>/coral-env/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/home/<user>/coral-env/bin/python3 /home/<user>/robot-autonomous/main.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

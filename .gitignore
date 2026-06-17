@@ -1,0 +1,39 @@
+# Backup directories (may contain sensitive info)
+robot-autonomous-backup-*/
+robot-v3-backup-*/
+Raspberry_username/
+Installation/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.env
+venv/
+ENV/
+
+# Node.js
+node_modules/
+dist/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# API keys (never commit these!)
+*.key
+*.secret
